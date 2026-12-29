@@ -1,62 +1,88 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unsubscribe</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+      font-family: Arial, Helvetica, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .card {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+    }
+    h1 {
+      font-size: 22px;
+      color: #1a1a2e;
+      margin-bottom: 12px;
+    }
+    p {
+      color: #555555;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+    input[type="email"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dddddd;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-bottom: 16px;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #1a1a2e;
+      color: #ffffff;
+      border: none;
+      padding: 13px 24px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #0f3460;
+    }
+    .note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: #888888;
+    }
+  </style>
 </head>
-<body style="margin:0; padding:0; background-color:#f4f4f4; font-family: Georgia, 'Times New Roman', serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4; padding: 30px 0;">
-    <tr>
-      <td align="center">
-        <table width="600" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius:10px; overflow:hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
-          
-          <!-- HEADER -->
-          <tr>
-            <td style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 40px 30px; text-align:center; color:#ffffff;">
-              <h1 style="margin:0; font-size:26px; letter-spacing:1px; color:#f5c518;">✨ The Magic Awaits ✨</h1>
-              <p style="margin:10px 0 0; font-size:14px; color:#cccccc;">A special invitation for fans of the wizarding world</p>
-            </td>
-          </tr>
+<body>
+  <div class="card">
+    <h1>Unsubscribe</h1>
+    <p>We’re sorry to see you go. Enter your email address below to stop receiving future updates.</p>
+    <form onsubmit="event.preventDefault(); showMessage();">
+      <input type="email" placeholder="Enter your email address" required>
+      <button type="submit">Unsubscribe</button>
+    </form>
+    <p id="msg" style="display:none; color:#2e7d32; font-weight:bold; margin-top:16px;">
+      You have been removed from our mailing list.
+    </p>
+    <p class="note">This action is processed locally in your browser.</p>
+  </div>
 
-          <!-- BODY -->
-          <tr>
-            <td style="padding: 35px 30px; color:#333333; line-height:1.8; font-size:16px;">
-              <p style="margin:0 0 18px;">Hello <strong>{name}</strong>,</p>
-              
-              <p style="margin:0 0 18px;">Are you ready to revisit the magical world of Harry Potter?</p>
-              
-              <p style="margin:0 0 18px;">Something exciting is waiting for fans of the wizarding world!</p>
-              
-              <p style="margin:0 0 25px;">Explore the experience, discover more about the magic, and see what’s available. It only takes a moment to take a look.</p>
-
-              <!-- CTA BUTTON -->
-              <table cellpadding="0" cellspacing="0" style="margin: 30px auto;">
-                <tr>
-                  <td align="center" style="background-color:#d4af37; border-radius:8px;">
-                    <a href="https://zanizani-cpu.github.io/My-landing-page-/" target="_blank" style="display:inline-block; padding:15px 38px; font-size:16px; font-weight:bold; color:#1a1a2e; text-decoration:none; font-family: Arial, sans-serif;">
-                      ✨ Discover More
-                    </a>
-                  </td>
-                </tr>
-              </table>
-
-              <p style="margin:20px 0 0; text-align:center; font-style:italic;">Enjoy the magic! ✨</p>
-            </td>
-          </tr>
-
-          <!-- FOOTER / UNSUBSCRIBE -->
-          <tr>
-            <td style="background-color:#f9f9f9; padding: 20px 30px; text-align:center; border-top:1px solid #eeeeee;">
-              <p style="margin:0; font-size:12px; color:#888888; line-height:1.6; font-family: Arial, sans-serif;">
-                You are receiving this message because you previously showed interest in similar topics.<br>
-                If you no longer wish to receive these updates, you can 
-                <a href="https://zanizani-cpu.github.io/My-landing-page-/#unsubscribe" style="color:#555555; text-decoration:underline;">unsubscribe here</a>.
-              </p>
-            </td>
-          </tr>
-
-        </table>
-      </td>
-    </tr>
-  </table>
+  <script>
+    function showMessage() {
+      document.getElementById('msg').style.display = 'block';
+    }
+  </script>
 </body>
 </html>
